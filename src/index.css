@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Libertinus+Math:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+@layer components {
+  .article-content h1 {
+    @apply text-3xl font-bold text-gray-900 mb-6 mt-8 border-b border-gray-200 pb-2;
+  }
+
+  .article-content h2 {
+    @apply text-2xl font-bold text-gray-900 mb-4 mt-8;
+  }
+
+  .article-content h3 {
+    @apply text-xl font-bold text-gray-900 mb-3 mt-6;
+  }
+
+  .article-content p {
+    @apply text-gray-700 mb-4 leading-relaxed;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    @apply text-gray-700 mb-4 leading-relaxed pl-6;
+  }
+
+  .article-content li {
+    @apply mb-2;
+  }
+
+  .article-content pre {
+    @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-6 text-sm font-mono;
+  }
+
+  .article-content code {
+    @apply bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded text-sm;
+  }
+
+  .article-content pre code {
+    @apply bg-transparent text-inherit p-0;
+  }
+
+  .article-content table {
+    @apply w-full border-collapse mb-6 text-sm;
+  }
+
+  .article-content th,
+  .article-content td {
+    @apply border border-gray-300 p-3 text-left;
+  }
+
+  .article-content th {
+    @apply bg-gray-100 font-semibold;
+  }
+
+  .article-content blockquote {
+    @apply border-l-4 border-indigo-500 pl-4 italic text-gray-600 my-4;
+  }
+
+  .article-content .katex {
+    @apply my-4 overflow-x-auto;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors;
+  }
+
+  .sidebar-link.active {
+    @apply bg-indigo-50 text-indigo-700 border-indigo-500 border-r-4;
+  }
+
+  .sidebar-link.inactive {
+    @apply text-gray-600 hover:bg-gray-50 hover:text-gray-900;
+  }
+
+  .canvas-container {
+    @apply bg-gray-50 border border-gray-200 rounded-lg overflow-hidden relative;
+  }
+
+  .calc-card {
+    @apply bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .calc-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors;
+  }
+
+  .calc-result {
+    @apply bg-indigo-50 border border-indigo-100 rounded-lg p-4 text-indigo-800 font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
