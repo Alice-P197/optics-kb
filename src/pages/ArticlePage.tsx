@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { MathBlock } from '@/components/MathBlock';
 import { renderMarkdown } from '@/utils/markdown';
+import { getCategoryByKey } from '@/content/categories';
 
 /**
  * 文章前置元数据接口
@@ -57,7 +58,11 @@ function parseFrontMatter(markdown: string): {
       const key = line.slice(0, colonIndex).trim();
       const value = line.slice(colonIndex + 1).trim();
       if (key === 'tags') {
-        frontMatter.tags = value.split(',').map((t) => t.trim()).filter(Boolean);
+        frontMatter.tags = value
+          .replace(/^\[|\]$/g, '')
+          .split(',')
+          .map((t) => t.trim().replace(/^["']|["']$/g, ''))
+          .filter(Boolean);
       } else if (key === 'level') {
         frontMatter.level = value as ArticleFrontMatter['level'];
       } else if (key === 'category') {
@@ -190,7 +195,7 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
         {frontMatter.title}
       </h1>
       <p className="text-gray-600 mb-6 flex items-center gap-4 text-sm">
-        <span>{frontMatter.category}</span>
+        <span>{getCategoryByKey(frontMatter.category)?.title ?? frontMatter.category}</span>
         <span>{frontMatter.lastUpdated}</span>
         <span>光学知识库 · 博士级专题内容</span>
       </p>
