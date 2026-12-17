@@ -8,35 +8,36 @@ import type { CategoryInfo } from '@/types';
 interface HomeProps {
   categories: CategoryInfo[];
   onCategoryClick: (key: string) => void;
+  onArticleClick: (slug: string) => void;
 }
 
-export function Home({ categories, onCategoryClick }: HomeProps) {
+export function Home({ categories, onCategoryClick, onArticleClick }: HomeProps) {
   const featured = [
     {
-      title: '麦克斯韦方程组与光波传播',
-      category: 'wave',
-      description: '从电磁场理论到光的波动方程。',
+      slug: 'doe/angular_spectrum',
+      title: '角谱法传播',
+      description: '传递函数、Nyquist 采样与相位混叠判据。',
       icon: <Sparkles className="w-5 h-5" />,
       color: 'bg-cyan-500',
     },
     {
-      title: 'Zernike 像差与波前分解',
-      category: 'design',
-      description: 'Zernike 多项式、Strehl 比与 MTF。',
+      slug: 'metasurface/metalens_design',
+      title: '超透镜设计',
+      description: 'NA、效率与色差关系，单波长/消色差路线。',
       icon: <Target className="w-5 h-5" />,
       color: 'bg-purple-500',
     },
     {
-      title: '光线追踪与仿真',
-      category: 'simulation',
-      description: '顺序/非顺序追迹与 Zemax 交叉验证。',
+      slug: 'optical_design/mtf_psf',
+      title: 'PSF、OTF 与 MTF',
+      description: 'OTF 与光瞳自相关，MTF 解析式与判读。',
       icon: <Microscope className="w-5 h-5" />,
       color: 'bg-pink-500',
     },
     {
-      title: '菲涅耳衍射与傅里叶光学',
-      category: 'physical',
-      description: '衍射积分、空间滤波与光学信息处理。',
+      slug: 'vortex/oam_basics',
+      title: 'OAM 与光学涡旋',
+      description: '螺旋相位、相位奇点与拓扑荷测量。',
       icon: <Layers className="w-5 h-5" />,
       color: 'bg-blue-500',
     },
@@ -51,16 +52,16 @@ export function Home({ categories, onCategoryClick }: HomeProps) {
           <p className="text-indigo-200 text-lg mb-8">光学理论 · 仿真 · 计算</p>
           <div className="flex flex-wrap gap-4">
             <button
-              onClick={() => onCategoryClick('geometry')}
+              onClick={() => onCategoryClick('doe')}
               className="px-6 py-3 bg-indigo-400 text-white rounded-xl font-medium hover:bg-indigo-300 transition"
             >
               开始阅读
             </button>
             <button
-              onClick={() => onCategoryClick('formulas')}
+              onClick={() => onCategoryClick('optical_design')}
               className="px-6 py-3 bg-white/10 text-white rounded-xl font-medium hover:bg-white/20 transition border border-white/20"
             >
-              公式手册
+              光学设计
             </button>
           </div>
         </div>
@@ -72,8 +73,8 @@ export function Home({ categories, onCategoryClick }: HomeProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((item) => (
             <button
-              key={item.title}
-              onClick={() => onCategoryClick(item.category)}
+              key={item.slug}
+              onClick={() => onArticleClick(item.slug)}
               className="text-left bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow group"
             >
               <div

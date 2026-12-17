@@ -5,6 +5,16 @@ import { renderMarkdown } from '@/utils/markdown';
 import { getCategoryByKey } from '@/content/categories';
 
 /**
+ * 渲染文章 HTML：修正文档内 ../_assets/ 相对图片路径，使其指向 public/knowledge/_assets
+ */
+function renderArticleHtml(markdown: string): string {
+  const base = import.meta.env.BASE_URL;
+  return renderMarkdown(markdown)
+    .replace(/src="\.\.\/_assets\//g, `src="${base}knowledge/_assets/`)
+    .replace(/href="\.\.\/_assets\//g, `href="${base}knowledge/_assets/`);
+}
+
+/**
  * 文章前置元数据接口
  */
 interface ArticleFrontMatter {
@@ -33,17 +43,17 @@ function parseFrontMatter(markdown: string): {
   frontMatter: ArticleFrontMatter;
   content: string;
 } {
-  const frontMatterRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
+  const frontMatterRegex = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
   const match = markdown.match(frontMatterRegex);
 
   if (!match) {
     return {
       frontMatter: {
         title: '未命名',
-        category: 'geometry',
+        category: '',
         level: 'undergraduate',
         tags: [],
-        lastUpdated: new Date().toISOString().split('T')[0],
+        lastUpdated: '',
       },
       content: markdown,
     };
@@ -52,7 +62,7 @@ function parseFrontMatter(markdown: string): {
   const [, yaml, content] = match;
   const frontMatter: Partial<ArticleFrontMatter> = {};
 
-  yaml.split('\n').forEach((line) => {
+  yaml.split(/\r?\n/).forEach((line) => {
     const colonIndex = line.indexOf(':');
     if (colonIndex > 0) {
       const key = line.slice(0, colonIndex).trim();
@@ -77,11 +87,10 @@ function parseFrontMatter(markdown: string): {
     frontMatter: {
       title: frontMatter.title || '未命名',
       subtitle: frontMatter.subtitle,
-      category: frontMatter.category || 'geometry',
+      category: frontMatter.category || '',
       level: frontMatter.level || 'undergraduate',
       tags: frontMatter.tags || [],
-      lastUpdated:
-        frontMatter.lastUpdated || new Date().toISOString().split('T')[0],
+      lastUpdated: frontMatter.lastUpdated || '',
       references: frontMatter.references
         ? String(frontMatter.references).split(',').map((r) => r.trim())
         : undefined,
@@ -112,7 +121,7 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
       try {
         setLoading(true);
         setError('');
-        const response = await fetch(`${import.meta.env.BASE_URL}docs/${slug}.md`);
+        const response = await fetch(`${import.meta.env.BASE_URL}knowledge/${slug}.md`);
         if (!response.ok) {
           throw new Error(`文章未找到: ${slug}`);
         }
@@ -176,12 +185,14 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
         {frontMatter.title}
       </h1>
       <p className="text-gray-600 mb-6 flex items-center gap-4 text-sm">
-        <span>{getCategoryByKey(frontMatter.category)?.title ?? frontMatter.category}</span>
-        <span>{frontMatter.lastUpdated}</span>
+        {getCategoryByKey(frontMatter.category) && (
+          <span>{getCategoryByKey(frontMatter.category)?.title}</span>
+        )}
+        {frontMatter.lastUpdated && <span>{frontMatter.lastUpdated}</span>}
       </p>
 
       <div className="bg-white border border-gray-200 rounded-lg p-8 shadow-sm prose prose-lg max-w-none">
-        <MathBlock children={renderMarkdown(content)} />
+        <MathBlock children={renderArticleHtml(content)} />
       </div>
 
       {frontMatter.tags.length > 0 && (

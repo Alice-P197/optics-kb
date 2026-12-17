@@ -5,19 +5,19 @@
 
 /** 知识库文章分类 */
 export type CategoryKey =
-  | 'geometry'
-  | 'physical'
-  | 'wave'
-  | 'design'
-  | 'simulation'
-  | 'components'
-  | 'formulas';
+  | 'doe'
+  | 'metasurface'
+  | 'vortex'
+  | 'nonlinear'
+  | 'quantum'
+  | 'optical_design'
+  | 'lens_design';
 
 /** 文章前置元数据 */
 export interface ArticleFrontMatter {
   title: string;
   subtitle?: string;
-  category: CategoryKey;
+  category: string;
   level: 'undergraduate' | 'graduate' | 'phd';
   tags: string[];
   lastUpdated: string;
