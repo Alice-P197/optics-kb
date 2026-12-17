@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "博士级光学知识库网站 - 光学理论、交互仿真与计算工具",
+  "description": "光学知识库",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

@@ -1,4 +1,4 @@
-import { BookOpen, Sparkles, Microscope, Layers, Target } from 'lucide-react';
+import { Sparkles, Microscope, Layers, Target } from 'lucide-react';
 import type { CategoryInfo } from '@/types';
 
 /**
@@ -15,57 +15,46 @@ export function Home({ categories, onCategoryClick }: HomeProps) {
     {
       title: '麦克斯韦方程组与光波传播',
       category: 'wave',
-      description: '从电磁场理论出发，推导光的波动方程，理解光与物质的相互作用本质。',
+      description: '从电磁场理论到光的波动方程。',
       icon: <Sparkles className="w-5 h-5" />,
       color: 'bg-cyan-500',
     },
     {
-      title: 'Zernike 像差多项式与波前畸变',
+      title: 'Zernike 像差与波前分解',
       category: 'design',
-      description: '博士级像差理论，Zernike 多项式分解，Strehl 比与 MTF 定量分析。',
+      description: 'Zernike 多项式、Strehl 比与 MTF。',
       icon: <Target className="w-5 h-5" />,
       color: 'bg-purple-500',
     },
     {
-      title: '光线追踪与非顺序仿真',
+      title: '光线追踪与仿真',
       category: 'simulation',
-      description: '光线追踪算法原理、非顺序光路、Zemax 与 Optiland 交叉验证要点。',
+      description: '顺序/非顺序追迹与 Zemax 交叉验证。',
       icon: <Microscope className="w-5 h-5" />,
       color: 'bg-pink-500',
     },
     {
       title: '菲涅耳衍射与傅里叶光学',
       category: 'physical',
-      description: '菲涅耳-基尔霍夫积分、衍射极限、空间滤波与光学信息处理。',
+      description: '衍射积分、空间滤波与光学信息处理。',
       icon: <Layers className="w-5 h-5" />,
       color: 'bg-blue-500',
     },
   ];
 
   return (
-    <div className="space-y-12 px-4 sm:px-6 lg:px-8 py-8">
+    <div className="space-y-10 px-4 sm:px-6 lg:px-8 py-8">
       {/* Hero 区域 */}
-      <div className="bg-indigo-900/90 backdrop-blur-sm rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl">
-          <div className="flex items-center gap-2 mb-4">
-            <BookOpen className="w-6 h-6 text-indigo-200" />
-            <span className="text-indigo-200 text-sm font-medium uppercase tracking-wider">
-              光学知识库 v2.0
-            </span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 leading-tight">
-            博士级光学理论与交互仿真
-          </h1>
-          <p className="text-indigo-100 text-lg mb-8 max-w-xl">
-            从麦克斯韦方程组到 Zernike 像差，从薄透镜成像到 MTF/OTF
-            定量分析。所有公式均可交互验证，所有计算均有可追溯的物理依据。
-          </p>
+      <div className="bg-indigo-900/90 backdrop-blur-sm rounded-2xl p-8 sm:p-12 text-white">
+        <div className="max-w-3xl">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4 leading-tight">光学知识库</h1>
+          <p className="text-indigo-200 text-lg mb-8">光学理论 · 仿真 · 计算</p>
           <div className="flex flex-wrap gap-4">
             <button
               onClick={() => onCategoryClick('geometry')}
               className="px-6 py-3 bg-indigo-400 text-white rounded-xl font-medium hover:bg-indigo-300 transition"
             >
-              开始学习
+              开始阅读
             </button>
             <button
               onClick={() => onCategoryClick('formulas')}
@@ -96,9 +85,6 @@ export function Home({ categories, onCategoryClick }: HomeProps) {
                 {item.title}
               </h3>
               <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-              <div className="mt-4 flex items-center text-xs text-gray-400 uppercase tracking-wider">
-                {item.category}
-              </div>
             </button>
           ))}
         </div>

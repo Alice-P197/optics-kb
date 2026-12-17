@@ -11,7 +11,7 @@ import {
 
 /**
  * 光学计算器组件
- * 职责：提供可独立验证的光学参数计算，适用于博士级教学与设计参考
+ * 职责：提供光学参数计算，适用于教学与设计参考
  * 所有计算逻辑位于 src/utils/optics.ts，此组件仅负责 UI 交互
  */
 export function OpticalCalculator() {
@@ -95,11 +95,11 @@ export function OpticalCalculator() {
   };
 
   const tabs = [
-    { key: 'thinLens', label: '薄透镜成像', icon: <Calculator className="w-4 h-4" /> },
-    { key: 'na', label: '数值孔径 NA', icon: <Play className="w-4 h-4" /> },
-    { key: 'rayleigh', label: '衍射极限 (Rayleigh)', icon: <RefreshCw className="w-4 h-4" /> },
-    { key: 'dof', label: '景深计算', icon: <Calculator className="w-4 h-4" /> },
-    { key: 'chromatic', label: '轴向色差', icon: <RefreshCw className="w-4 h-4" /> },
+    { key: 'thinLens', label: '薄透镜', icon: <Calculator className="w-4 h-4" /> },
+    { key: 'na', label: '数值孔径', icon: <Play className="w-4 h-4" /> },
+    { key: 'rayleigh', label: '衍射极限', icon: <RefreshCw className="w-4 h-4" /> },
+    { key: 'dof', label: '景深', icon: <Calculator className="w-4 h-4" /> },
+    { key: 'chromatic', label: '色差', icon: <RefreshCw className="w-4 h-4" /> },
   ];
 
   return (
@@ -108,7 +108,6 @@ export function OpticalCalculator() {
         <div className="flex items-center gap-2 mb-4">
           <Calculator className="w-5 h-5 text-indigo-600" />
           <h3 className="text-lg font-bold text-gray-900">光学参数计算器</h3>
-          <p className="text-sm text-gray-500 ml-2">基于标准光学公式，所有计算均可独立验证</p>
         </div>
 
         <div className="flex gap-4 mb-6 border-b border-gray-100 pb-2">
@@ -148,7 +147,7 @@ export function OpticalCalculator() {
                 onClick={calculateThinLens}
                 className="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
               >
-                计算成像
+                计算
               </button>
               {lensError && <p className="text-sm text-red-600">{lensError}</p>}
             </div>
@@ -165,7 +164,7 @@ export function OpticalCalculator() {
                   </p>
                 </div>
               ) : (
-                <div className="text-gray-400 text-sm italic">请输入参数并点击计算</div>
+                <div className="text-gray-400 text-sm italic">输入参数</div>
               )}
             </div>
           </div>
@@ -192,7 +191,7 @@ export function OpticalCalculator() {
                 onClick={calculateNA}
                 className="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700"
               >
-                计算 NA
+                计算
               </button>
             </div>
             <div className="space-y-3">
@@ -203,7 +202,7 @@ export function OpticalCalculator() {
                   <p className="text-xs text-gray-500 mt-2">数值孔径 NA = n × sin(θ)</p>
                 </div>
               ) : (
-                <div className="text-gray-400 text-sm italic">请输入参数并点击计算</div>
+                <div className="text-gray-400 text-sm italic">输入参数</div>
               )}
             </div>
           </div>
@@ -230,7 +229,7 @@ export function OpticalCalculator() {
                 onClick={calculateRayleigh}
                 className="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700"
               >
-                计算衍射极限
+                计算
               </button>
             </div>
             <div className="space-y-3">
@@ -241,7 +240,7 @@ export function OpticalCalculator() {
                   <p className="text-xs text-gray-500 mt-2">θ_min = 1.22 × λ / D (Rayleigh 标准)</p>
                 </div>
               ) : (
-                <div className="text-gray-400 text-sm italic">请输入参数并点击计算</div>
+                <div className="text-gray-400 text-sm italic">输入参数</div>
               )}
             </div>
           </div>
@@ -262,7 +261,7 @@ export function OpticalCalculator() {
                 onClick={calculateDoF}
                 className="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700"
               >
-                计算景深
+                计算
               </button>
             </div>
             <div className="space-y-3">
@@ -276,7 +275,7 @@ export function OpticalCalculator() {
                   <p className="text-lg font-bold">景深总量：{dofResult.total === Infinity ? '∞' : dofResult.total.toFixed(1)} mm</p>
                 </div>
               ) : (
-                <div className="text-gray-400 text-sm italic">请输入参数并点击计算</div>
+                <div className="text-gray-400 text-sm italic">输入参数</div>
               )}
             </div>
           </div>
@@ -295,7 +294,7 @@ export function OpticalCalculator() {
                 onClick={calculateChromatic}
                 className="w-full py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700"
               >
-                计算色差
+                计算
               </button>
             </div>
             <div className="space-y-3">
@@ -306,7 +305,7 @@ export function OpticalCalculator() {
                   <p className="text-xs text-gray-500 mt-2">轴向色差 = f_F - f_C</p>
                 </div>
               ) : (
-                <div className="text-gray-400 text-sm italic">请输入参数并点击计算</div>
+                <div className="text-gray-400 text-sm italic">输入参数</div>
               )}
             </div>
           </div>

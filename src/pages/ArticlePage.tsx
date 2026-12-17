@@ -137,18 +137,6 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
     };
   }, [slug]);
 
-  const levelLabel = (level: string): string => {
-    if (level === 'phd') return 'PhD 级';
-    if (level === 'graduate') return '研究生级';
-    return '本科级';
-  };
-
-  const levelColor = (level: string): string => {
-    if (level === 'phd') return 'bg-red-50 text-red-600';
-    if (level === 'graduate') return 'bg-indigo-50 text-indigo-600';
-    return 'bg-gray-50 text-gray-600';
-  };
-
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-96">
@@ -160,9 +148,7 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
   if (error || !article) {
     return (
       <div className="flex flex-col items-center justify-center h-96 text-center">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
-          {error || '文章未找到'}
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">文章不存在</h2>
         <button
           onClick={onBack}
           className="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700"
@@ -184,11 +170,6 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
         >
           <ArrowLeft className="w-4 h-4" /> 返回
         </button>
-        <span
-          className={`text-xs font-bold px-2 py-1 rounded ${levelColor(frontMatter.level)}`}
-        >
-          {levelLabel(frontMatter.level)}
-        </span>
       </div>
 
       <h1 className="text-3xl font-bold text-gray-900 mb-2">
@@ -197,7 +178,6 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
       <p className="text-gray-600 mb-6 flex items-center gap-4 text-sm">
         <span>{getCategoryByKey(frontMatter.category)?.title ?? frontMatter.category}</span>
         <span>{frontMatter.lastUpdated}</span>
-        <span>光学知识库 · 博士级专题内容</span>
       </p>
 
       <div className="bg-white border border-gray-200 rounded-lg p-8 shadow-sm prose prose-lg max-w-none">
@@ -217,11 +197,6 @@ export function ArticlePage({ slug, onBack }: ArticlePageProps) {
         </div>
       )}
 
-      <div className="border-t border-gray-200 pt-6">
-        <p className="text-sm text-gray-500">
-          本文内容基于标准光学教材与论文，所有公式均可独立验证。如有疑问，欢迎通过 GitHub Issue 提出。
-        </p>
-      </div>
     </div>
   );
 }

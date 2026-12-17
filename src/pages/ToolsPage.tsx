@@ -8,11 +8,11 @@ import { ZernikeCanvas } from '@/components/ZernikeCanvas';
 type ToolKey = 'calc' | 'ray' | 'interference' | 'diffraction' | 'zernike';
 
 const TOOLS: { key: ToolKey; label: string }[] = [
-  { key: 'calc', label: '光学计算器' },
+  { key: 'calc', label: '计算器' },
   { key: 'ray', label: '光线追踪' },
   { key: 'interference', label: '双缝干涉' },
   { key: 'diffraction', label: '单缝衍射' },
-  { key: 'zernike', label: 'Zernike 像差' },
+  { key: 'zernike', label: 'Zernike' },
 ];
 
 interface SliderProps {
@@ -76,9 +76,6 @@ export function ToolsPage() {
     <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-8">
       <div>
         <h1 className="text-3xl font-bold text-gray-900">交互工具</h1>
-        <p className="text-gray-600 mt-1">
-          光学参数计算与波前/干涉/衍射仿真，所有计算均可独立验证
-        </p>
       </div>
 
       <div className="flex flex-wrap gap-2 border-b border-gray-200 pb-3">

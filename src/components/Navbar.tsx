@@ -96,6 +96,7 @@ export function Navbar({
             className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md"
             onClick={() => setSearchOpen((v) => !v)}
             title="搜索"
+            aria-label="搜索"
           >
             <Search className="w-5 h-5" />
           </button>
@@ -103,6 +104,7 @@ export function Navbar({
             className="md:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md"
             onClick={() => setMenuOpen((v) => !v)}
             title="菜单"
+            aria-label="菜单"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -119,7 +121,8 @@ export function Navbar({
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleSearchSubmit();
               }}
-              placeholder="搜索光学知识库..."
+              placeholder="搜索"
+              aria-label="搜索"
               className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-gray-50"
               autoFocus
             />
@@ -130,6 +133,7 @@ export function Navbar({
                 setSearchOpen(false);
                 setQuery('');
               }}
+              aria-label="关闭搜索"
             >
               <X className="w-4 h-4" />
             </button>
