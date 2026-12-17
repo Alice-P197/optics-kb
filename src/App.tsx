@@ -15,11 +15,21 @@ import type { CategoryKey } from '@/types';
  */
 export default function App() {
   const [view, setView] = useState<'home' | 'category' | 'article' | 'tools'>(() => {
-    const v = new URLSearchParams(window.location.search).get('view');
-    return v === 'tools' ? 'tools' : 'home';
+    const p = new URLSearchParams(window.location.search);
+    const v = p.get('view');
+    if (v === 'tools') return 'tools';
+    if (v === 'article' && p.get('slug')) return 'article';
+    if (v === 'category' && p.get('cat')) return 'category';
+    return 'home';
   });
-  const [categoryKey, setCategoryKey] = useState<CategoryKey>('geometry');
-  const [articleSlug, setArticleSlug] = useState<string>('');
+  const [categoryKey, setCategoryKey] = useState<CategoryKey>(() => {
+    const cat = new URLSearchParams(window.location.search).get('cat');
+    return CATEGORIES.some((c) => c.key === cat) ? (cat as CategoryKey) : 'geometry';
+  });
+  const [articleSlug, setArticleSlug] = useState<string>(() => {
+    const p = new URLSearchParams(window.location.search);
+    return p.get('view') === 'article' ? p.get('slug') ?? '' : '';
+  });
 
   const navigateToHome = () => {
     setView('home');
